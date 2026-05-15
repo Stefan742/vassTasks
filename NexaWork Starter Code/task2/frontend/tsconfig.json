@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["ES2015", "ES2017", "DOM"],
+    "outFile": "main.js",
+    "strict": false,
+    "ignoreDeprecations": "6.0"
+  },
+  "files": ["main.ts"]
+}

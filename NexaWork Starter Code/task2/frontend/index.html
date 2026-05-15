@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaWork – Employee Directory</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__logo">
+        <iconify-icon icon="lucide:layers"></iconify-icon>
+      </div>
+      <span class="sidebar__brand-name">NexaWork</span>
+    </div>
+
+    <nav class="sidebar__section">
+      <p class="sidebar__section-title">Departments</p>
+      <ul class="nav-list">
+        <li class="nav-item nav-item--active">
+          <span class="nav-item__left">
+            <iconify-icon icon="lucide:users"></iconify-icon>
+            All Employees
+          </span>
+          <span class="nav-item__count">124</span>
+        </li>
+        <li class="nav-item">
+          <span class="nav-item__left">
+            <iconify-icon icon="lucide:code"></iconify-icon>
+            Engineering
+          </span>
+          <span class="nav-item__count">42</span>
+        </li>
+        <li class="nav-item">
+          <span class="nav-item__left">
+            <iconify-icon icon="lucide:pen-tool"></iconify-icon>
+            Design
+          </span>
+          <span class="nav-item__count">18</span>
+        </li>
+        <li class="nav-item">
+          <span class="nav-item__left">
+            <iconify-icon icon="lucide:pie-chart"></iconify-icon>
+            Marketing
+          </span>
+          <span class="nav-item__count">24</span>
+        </li>
+        <li class="nav-item">
+          <span class="nav-item__left">
+            <iconify-icon icon="lucide:trending-up"></iconify-icon>
+            Sales
+          </span>
+          <span class="nav-item__count">28</span>
+        </li>
+        <li class="nav-item">
+          <span class="nav-item__left">
+            <iconify-icon icon="lucide:briefcase"></iconify-icon>
+            Human Resources
+          </span>
+          <span class="nav-item__count">6</span>
+        </li>
+        <li class="nav-item">
+          <span class="nav-item__left">
+            <iconify-icon icon="lucide:dollar-sign"></iconify-icon>
+            Finance
+          </span>
+          <span class="nav-item__count">6</span>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <label class="search" for="search-input">
+        <iconify-icon icon="lucide:search"></iconify-icon>
+        <input
+                id="search-input"
+                class="search__input"
+                type="search"
+                placeholder="Search employees by name, title, or skills..."
+        />
+      </label>
+
+      <div class="topbar__actions">
+        <button class="icon-btn">
+          <iconify-icon icon="lucide:bell"></iconify-icon>
+        </button>
+        <div class="user-profile">
+          <div class="user-profile__info">
+            <span class="user-profile__name">Alex Morgan</span>
+            <span class="user-profile__role">Admin</span>
+          </div>
+          <img class="user-profile__avatar" src="images/profiles/Sarah Jenkins.png" alt="Alex Morgan" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile -->
+    <nav class="mobile-nav">
+      <button class="mobile-nav__chip mobile-nav__chip--active">
+        <iconify-icon icon="lucide:users"></iconify-icon>
+        All Employees
+        <span class="mobile-nav__count">124</span>
+      </button>
+      <button class="mobile-nav__chip">
+        <iconify-icon icon="lucide:code"></iconify-icon>
+        Engineering
+        <span class="mobile-nav__count">42</span>
+      </button>
+      <button class="mobile-nav__chip">
+        <iconify-icon icon="lucide:pen-tool"></iconify-icon>
+        Design
+        <span class="mobile-nav__count">18</span>
+      </button>
+      <button class="mobile-nav__chip">
+        <iconify-icon icon="lucide:pie-chart"></iconify-icon>
+        Marketing
+        <span class="mobile-nav__count">24</span>
+      </button>
+      <button class="mobile-nav__chip">
+        <iconify-icon icon="lucide:trending-up"></iconify-icon>
+        Sales
+        <span class="mobile-nav__count">28</span>
+      </button>
+      <button class="mobile-nav__chip">
+        <iconify-icon icon="lucide:briefcase"></iconify-icon>
+        Human Resources
+        <span class="mobile-nav__count">6</span>
+      </button>
+      <button class="mobile-nav__chip">
+        <iconify-icon icon="lucide:dollar-sign"></iconify-icon>
+        Finance
+        <span class="mobile-nav__count">6</span>
+      </button>
+    </nav>
+
+    <!-- Page content -->
+    <div class="content">
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-header__title">Employee Directory</h1>
+          <p class="page-header__subtitle">Manage and view all 124 employees across your organization.</p>
+        </div>
+        <div class="page-header__actions">
+          <button class="btn btn--secondary">
+            <iconify-icon icon="lucide:download"></iconify-icon>
+            Export CSV
+          </button>
+          <a id="add-employee-btn" class="btn btn--primary" href="#add-employee-modal">
+            <iconify-icon icon="lucide:plus"></iconify-icon>
+            Add Employee
+          </a>
+        </div>
+      </div>
+
+      <!-- Employee cards -->
+      <ul class="employee-grid">
+
+        <li class="card">
+          <div class="card__top">
+            <div class="card__avatar-wrap">
+              <img class="card__avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Jenkins" />
+              <span class="card__status"></span>
+            </div>
+            <h2 class="card__name">Sarah Jenkins</h2>
+            <p class="card__role">Senior Frontend Engineer</p>
+            <span class="badge">Engineering</span>
+          </div>
+          <div class="card__body">
+            <div class="contact-row">
+              <iconify-icon icon="lucide:mail"></iconify-icon>
+              <span class="contact-row__text">sarah.j@nexawork.com</span>
+            </div>
+            <div class="contact-row">
+              <iconify-icon icon="lucide:phone"></iconify-icon>
+              <span class="contact-row__text">+1 (555) 123-4567</span>
+            </div>
+          </div>
+          <div class="card__footer">
+            <button class="card__btn">
+              <iconify-icon icon="lucide:message-square"></iconify-icon>
+              Message
+            </button>
+            <button class="card__btn">
+              <iconify-icon icon="lucide:user"></iconify-icon>
+              Profile
+            </button>
+          </div>
+        </li>
+
+        <li class="card">
+          <div class="card__top">
+            <div class="card__avatar-wrap">
+              <img class="card__avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Marcus Chen" />
+              <span class="card__status"></span>
+            </div>
+            <h2 class="card__name">Marcus Chen</h2>
+            <p class="card__role">Lead Product Designer</p>
+            <span class="badge">Design</span>
+          </div>
+          <div class="card__body">
+            <div class="contact-row">
+              <iconify-icon icon="lucide:mail"></iconify-icon>
+              <span class="contact-row__text">marcus.c@nexawork.com</span>
+            </div>
+            <div class="contact-row">
+              <iconify-icon icon="lucide:phone"></iconify-icon>
+              <span class="contact-row__text">+1 (555) 987-6543</span>
+            </div>
+          </div>
+          <div class="card__footer">
+            <button class="card__btn">
+              <iconify-icon icon="lucide:message-square"></iconify-icon>
+              Message
+            </button>
+            <button class="card__btn">
+              <iconify-icon icon="lucide:user"></iconify-icon>
+              Profile
+            </button>
+          </div>
+        </li>
+
+        <li class="card">
+          <div class="card__top">
+            <div class="card__avatar-wrap">
+              <img class="card__avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Emily Rodriguez" />
+              <span class="card__status card__status--offline"></span>
+            </div>
+            <h2 class="card__name">Emily Rodriguez</h2>
+            <p class="card__role">Marketing Director</p>
+            <span class="badge">Marketing</span>
+          </div>
+          <div class="card__body">
+            <div class="contact-row">
+              <iconify-icon icon="lucide:mail"></iconify-icon>
+              <span class="contact-row__text">emily.r@nexawork.com</span>
+            </div>
+            <div class="contact-row">
+              <iconify-icon icon="lucide:phone"></iconify-icon>
+              <span class="contact-row__text">+1 (555) 456-7890</span>
+            </div>
+          </div>
+          <div class="card__footer">
+            <button class="card__btn">
+              <iconify-icon icon="lucide:message-square"></iconify-icon>
+              Message
+            </button>
+            <button class="card__btn">
+              <iconify-icon icon="lucide:user"></iconify-icon>
+              Profile
+            </button>
+          </div>
+        </li>
+
+        <li class="card">
+          <div class="card__top">
+            <div class="card__avatar-wrap">
+              <img class="card__avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="James Wilson" />
+              <span class="card__status"></span>
+            </div>
+            <h2 class="card__name">James Wilson</h2>
+            <p class="card__role">Senior Account Executive</p>
+            <span class="badge">Sales</span>
+          </div>
+          <div class="card__body">
+            <div class="contact-row">
+              <iconify-icon icon="lucide:mail"></iconify-icon>
+              <span class="contact-row__text">james.w@nexawork.com</span>
+            </div>
+            <div class="contact-row">
+              <iconify-icon icon="lucide:phone"></iconify-icon>
+              <span class="contact-row__text">+1 (555) 234-5678</span>
+            </div>
+          </div>
+          <div class="card__footer">
+            <button class="card__btn">
+              <iconify-icon icon="lucide:message-square"></iconify-icon>
+              Message
+            </button>
+            <button class="card__btn">
+              <iconify-icon icon="lucide:user"></iconify-icon>
+              Profile
+            </button>
+          </div>
+        </li>
+
+        <li class="card">
+          <div class="card__top">
+            <div class="card__avatar-wrap">
+              <img class="card__avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya Patel" />
+              <span class="card__status"></span>
+            </div>
+            <h2 class="card__name">Priya Patel</h2>
+            <p class="card__role">HR Manager</p>
+            <span class="badge">Human Resources</span>
+          </div>
+          <div class="card__body">
+            <div class="contact-row">
+              <iconify-icon icon="lucide:mail"></iconify-icon>
+              <span class="contact-row__text">priya.p@nexawork.com</span>
+            </div>
+            <div class="contact-row">
+              <iconify-icon icon="lucide:phone"></iconify-icon>
+              <span class="contact-row__text">+1 (555) 876-5432</span>
+            </div>
+          </div>
+          <div class="card__footer">
+            <button class="card__btn">
+              <iconify-icon icon="lucide:message-square"></iconify-icon>
+              Message
+            </button>
+            <button class="card__btn">
+              <iconify-icon icon="lucide:user"></iconify-icon>
+              Profile
+            </button>
+          </div>
+        </li>
+
+        <li class="card">
+          <div class="card__top">
+            <div class="card__avatar-wrap">
+              <img class="card__avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="David Kim" />
+              <span class="card__status card__status--offline"></span>
+            </div>
+            <h2 class="card__name">David Kim</h2>
+            <p class="card__role">Backend Developer</p>
+            <span class="badge">Engineering</span>
+          </div>
+          <div class="card__body">
+            <div class="contact-row">
+              <iconify-icon icon="lucide:mail"></iconify-icon>
+              <span class="contact-row__text">david.k@nexawork.com</span>
+            </div>
+            <div class="contact-row">
+              <iconify-icon icon="lucide:phone"></iconify-icon>
+              <span class="contact-row__text">+1 (555) 345-6789</span>
+            </div>
+          </div>
+          <div class="card__footer">
+            <button class="card__btn">
+              <iconify-icon icon="lucide:message-square"></iconify-icon>
+              Message
+            </button>
+            <button class="card__btn">
+              <iconify-icon icon="lucide:user"></iconify-icon>
+              Profile
+            </button>
+          </div>
+        </li>
+
+        <li class="card">
+          <div class="card__top">
+            <div class="card__avatar-wrap">
+              <img class="card__avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Anita Thompson" />
+              <span class="card__status"></span>
+            </div>
+            <h2 class="card__name">Anita Thompson</h2>
+            <p class="card__role">UX Researcher</p>
+            <span class="badge">Design</span>
+          </div>
+          <div class="card__body">
+            <div class="contact-row">
+              <iconify-icon icon="lucide:mail"></iconify-icon>
+              <span class="contact-row__text">anita.t@nexawork.com</span>
+            </div>
+            <div class="contact-row">
+              <iconify-icon icon="lucide:phone"></iconify-icon>
+              <span class="contact-row__text">+1 (555) 765-4321</span>
+            </div>
+          </div>
+          <div class="card__footer">
+            <button class="card__btn">
+              <iconify-icon icon="lucide:message-square"></iconify-icon>
+              Message
+            </button>
+            <button class="card__btn">
+              <iconify-icon icon="lucide:user"></iconify-icon>
+              Profile
+            </button>
+          </div>
+        </li>
+
+        <li class="card">
+          <div class="card__top">
+            <div class="card__avatar-wrap">
+              <img class="card__avatar" src="images/profiles/Marcus Chen.png" alt="Michael Chang" />
+              <span class="card__status"></span>
+            </div>
+            <h2 class="card__name">Michael Chang</h2>
+            <p class="card__role">Financial Analyst</p>
+            <span class="badge">Finance</span>
+          </div>
+          <div class="card__body">
+            <div class="contact-row">
+              <iconify-icon icon="lucide:mail"></iconify-icon>
+              <span class="contact-row__text">michael.c@nexawork.com</span>
+            </div>
+            <div class="contact-row">
+              <iconify-icon icon="lucide:phone"></iconify-icon>
+              <span class="contact-row__text">+1 (555) 543-2109</span>
+            </div>
+          </div>
+          <div class="card__footer">
+            <button class="card__btn">
+              <iconify-icon icon="lucide:message-square"></iconify-icon>
+              Message
+            </button>
+            <button class="card__btn">
+              <iconify-icon icon="lucide:user"></iconify-icon>
+              Profile
+            </button>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </main>
+</div>
+
+<!-- Add Employee Modal  -->
+<div class="modal-backdrop" id="add-employee-modal">
+  <div class="modal">
+    <div class="modal__header">
+      <h2 class="modal__title">Add Employee</h2>
+      <a class="icon-btn" href="#">&#x2715;</a>
+    </div>
+    <form class="modal__body" action="#" method="get">
+      <div class="form-field">
+        <label for="emp-name">Name</label>
+        <input id="emp-name" name="name" type="text" required />
+      </div>
+      <div class="form-field">
+        <label for="emp-role">Role</label>
+        <input id="emp-role" name="role" type="text" required />
+      </div>
+      <div class="form-field">
+        <label for="emp-dept">Department</label>
+        <input id="emp-dept" name="department" type="text" required />
+      </div>
+      <div class="form-field">
+        <label for="emp-email">Email</label>
+        <input id="emp-email" name="email" type="email" required />
+      </div>
+      <div class="modal__footer">
+        <a class="btn btn--secondary" href="#">Cancel</a>
+        <button class="btn btn--primary" type="submit">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script>
+  const modal = document.getElementById('add-employee-modal');
+
+  function openModal() {
+    modal.removeAttribute('hidden');
+  }
+
+  function closeModal() {
+    modal.setAttribute('hidden', '');
+    document.getElementById('add-employee-form').reset();
+    document.getElementById('add-employee-error').setAttribute('hidden', '');
+  }
+
+  document.getElementById('add-employee-btn').addEventListener('click', openModal);
+  document.getElementById('add-employee-close').addEventListener('click', closeModal);
+  document.getElementById('add-employee-cancel').addEventListener('click', closeModal);
+
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeModal();
+  });
+
+  document.getElementById('add-employee-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const error = document.getElementById('add-employee-error');
+    const name = document.getElementById('emp-name').value.trim();
+    const role = document.getElementById('emp-role').value.trim();
+    const dept = document.getElementById('emp-dept').value.trim();
+    const email = document.getElementById('emp-email').value.trim();
+
+    if (!name || !role || !dept || !email) {
+      error.textContent = 'Please fill in all required fields.';
+      error.removeAttribute('hidden');
+      return;
+    }
+
+    error.setAttribute('hidden', '');
+    closeModal();
+  });
+</script>
+
+</body>
+</html>
